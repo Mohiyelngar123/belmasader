@@ -4,84 +4,106 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بالمصادر | الخبر وحقيقته</title>
-<meta name="description" content="بالمصادر — تحقيقات موثقة بالمصادر: الخبر وحقيقته، ونفرّق بين المؤكد والإشاعة.">
+<meta name="description" content="بالمصادر — الخبر وحقيقته: أخبار جارية وتحقيقات موثقة بالمصادر، ونفرّق بين المؤكد والإشاعة.">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0a1428; --navy2:#0e1d3a; --card:#111f3d; --line:#22345e;
-  --gold:#d9a441; --gold2:#eec26a; --text:#eef2fa; --muted:#9fb0cf;
-  --red:#e0483e; --green:#3fbf72;
+  --navy:#070f22; --navy2:#0b1834; --card:#101f42; --card2:#0d1936;
+  --line:#24365f; --gold:#d9a441; --gold2:#f3cd77; --gold-dim:rgba(217,164,65,.14);
+  --text:#f2f5fc; --muted:#a5b6d6; --red:#e23b31; --red2:#ff6f66; --green:#43c878;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--navy);color:var(--text);font-family:'Cairo',Tahoma,sans-serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
 
-/* ===== Top bar ===== */
-.topbar{background:#060d1d;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+/* ===== Topbar ===== */
+.topbar{background:#04081a;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:6px;padding-bottom:6px;gap:10px;flex-wrap:wrap}
-.topbar .socials a{margin-inline-start:12px;color:var(--muted)}
+.topbar .socials a{margin-inline-start:14px}
 .topbar .socials a:hover{color:var(--gold2)}
 
-/* ===== Header ===== */
-header{background:linear-gradient(180deg,var(--navy2),var(--navy));border-bottom:3px solid var(--gold)}
-header .wrap{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
-header .logo{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
-header h1{font-size:2.2rem;font-weight:900;line-height:1.2}
-header h1 span{color:var(--gold)}
-header .tag{color:var(--muted);font-size:1rem;margin-top:2px}
-header .tag b{color:var(--gold2)}
+/* ===== Masthead ===== */
+.masthead{background:radial-gradient(900px 300px at 85% -60px,rgba(217,164,65,.22),transparent 60%),linear-gradient(180deg,#0d1c3f,var(--navy));border-bottom:4px solid var(--gold)}
+.masthead .wrap{display:flex;align-items:center;gap:20px;padding-top:22px;padding-bottom:22px}
+.masthead .logo{width:104px;height:104px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(217,164,65,.15),0 10px 30px rgba(0,0,0,.5);object-fit:cover}
+.masthead h1{font-size:3rem;font-weight:900;line-height:1.15}
+.masthead h1 span{color:var(--gold)}
+.masthead .tag{color:var(--muted);font-size:1.05rem;margin-top:2px}
+.masthead .tag b{color:var(--gold2)}
+.live{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:rgba(226,59,49,.12);border:1px solid var(--red);color:#ffb3ad;font-weight:800;padding:6px 16px;border-radius:30px;font-size:.9rem;white-space:nowrap}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,59,49,.55)}70%{box-shadow:0 0 0 9px rgba(226,59,49,0)}100%{box-shadow:0 0 0 0 rgba(226,59,49,0)}}
+@media(max-width:640px){.masthead h1{font-size:2.1rem}.masthead .logo{width:72px;height:72px}.live{display:none}}
 
 /* ===== Nav ===== */
-nav{background:var(--navy2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
-nav .wrap{display:flex;gap:4px;overflow-x:auto}
-nav a{padding:11px 16px;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent}
+nav{background:var(--navy2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+nav .wrap{display:flex;gap:2px;overflow-x:auto}
+nav a{padding:12px 18px;font-weight:800;white-space:nowrap;border-bottom:3px solid transparent}
 nav a:hover{color:var(--gold2);border-bottom-color:var(--gold)}
 
-/* ===== Ticker ===== */
-.ticker{background:#081226;border-bottom:1px solid var(--line)}
-.ticker .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
-.ticker .badge{background:var(--red);color:#fff;font-weight:800;padding:2px 12px;border-radius:4px;font-size:.85rem;white-space:nowrap}
-.ticker p{color:var(--muted);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ticker p b{color:var(--text)}
-
-/* ===== Ad slot ===== */
-.adslot{border:1.5px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center;padding:20px 10px;margin:22px 0;font-size:.9rem;background:#0c1830}
-.adslot b{display:block;color:var(--gold);font-size:1rem;margin-bottom:2px}
+/* ===== Breaking ticker ===== */
+.ticker{background:linear-gradient(90deg,#3d0a08,#5c0f0b);border-bottom:2px solid var(--red)}
+.ticker .wrap{display:flex;align-items:center;gap:14px;padding-top:0;padding-bottom:0;height:46px;overflow:hidden}
+.ticker .badge{background:var(--red);color:#fff;font-weight:900;padding:3px 16px;border-radius:4px;white-space:nowrap;font-size:.95rem}
+.ticker .track{overflow:hidden;flex:1;direction:ltr}
+.ticker .move{display:inline-flex;gap:60px;white-space:nowrap;animation:slide 40s linear infinite;direction:rtl;color:#ffd9d5;font-size:.95rem}
+.ticker .move b{color:#fff}
+@keyframes slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
 /* ===== Hero ===== */
-.hero{margin:26px 0}
-.hero a{display:grid;grid-template-columns:1.25fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;min-height:260px}
-.hero .txt{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.kicker{color:var(--gold);font-weight:800;font-size:.9rem;letter-spacing:.3px}
-.hero h2{font-size:1.65rem;font-weight:900;line-height:1.5}
-.hero p{color:var(--muted)}
-.watchbtn{align-self:flex-start;background:var(--gold);color:#131313;font-weight:900;padding:9px 22px;border-radius:8px;margin-top:6px}
-.watchbtn:hover{background:var(--gold2)}
-@media(max-width:820px){.hero a{grid-template-columns:1fr}.hero h2{font-size:1.35rem}}
+.hero{margin:26px 0 8px;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.hero img.bg{width:100%;height:480px;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,20,.96) 8%,rgba(4,8,20,.45) 55%,rgba(4,8,20,.05))}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:30px 30px 26px}
+.hero .kicker{display:inline-block;background:var(--gold);color:#161616;font-weight:900;padding:2px 14px;border-radius:4px;font-size:.9rem;margin-bottom:12px}
+.hero h2{font-size:2.1rem;font-weight:900;line-height:1.45;max-width:900px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero p{color:#d7e0f2;max-width:820px;margin-top:8px}
+.hero .btn{display:inline-block;background:var(--red);color:#fff;font-weight:900;padding:10px 26px;border-radius:8px;margin-top:14px}
+.hero .btn:hover{background:var(--red2)}
+@media(max-width:700px){.hero img.bg{height:380px}.hero h2{font-size:1.4rem}}
+
+/* ===== Layout: latest + most read ===== */
+.duo{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;margin:30px 0}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-head .bar{width:8px;height:28px;background:var(--gold);border-radius:3px}
+.sec-head h3{font-size:1.5rem;font-weight:900}
+.sec-head::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
+.news-item{display:flex;gap:14px;padding:13px 6px;border-bottom:1px solid var(--line);align-items:flex-start}
+.news-item:hover{background:var(--card2)}
+.news-item .n{font-size:1.7rem;font-weight:900;color:var(--gold);line-height:1;min-width:38px;text-align:center}
+.news-item h4{font-size:1.08rem;font-weight:800;line-height:1.55}
+.news-item .when{color:var(--gold2);font-size:.83rem;font-weight:700}
+.news-item .src{color:var(--muted);font-size:.85rem}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rank ol{list-style:none;counter-reset:r}
+.rank li{counter-increment:r;padding:11px 0;border-bottom:1px dashed var(--line);display:flex;gap:12px;align-items:flex-start}
+.rank li:last-child{border-bottom:0}
+.rank li::before{content:counter(r);font-size:1.5rem;font-weight:900;color:var(--gold);line-height:1.1;min-width:26px}
+.rank h4{font-size:.99rem;font-weight:800;line-height:1.5}
+.rank .views{color:var(--muted);font-size:.83rem}
 
 /* ===== Sections ===== */
-section{margin:38px 0}
-.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.sec-head h3{font-size:1.45rem;font-weight:900}
-.sec-head::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+section{margin:40px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
 .card img{aspect-ratio:16/9;object-fit:cover;width:100%}
-.card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h4{font-size:1.12rem;font-weight:800;line-height:1.55}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h4{font-size:1.15rem;font-weight:800;line-height:1.55}
 .card p{color:var(--muted);font-size:.95rem;flex:1}
 .card .meta{color:var(--gold);font-size:.85rem;font-weight:700}
-.card.soon{opacity:.85}
-.soon-badge{display:inline-block;background:var(--navy2);border:1px solid var(--gold);color:var(--gold2);padding:1px 10px;border-radius:20px;font-size:.8rem;font-weight:800}
+.card.wide{grid-column:span 2}
+@media(max-width:720px){.card.wide{grid-column:span 1}}
+.soon-badge{display:inline-block;background:var(--gold-dim);border:1px solid var(--gold);color:var(--gold2);padding:1px 12px;border-radius:20px;font-size:.8rem;font-weight:800;align-self:flex-start}
 
 /* ===== Shorts ===== */
-.shorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.shorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
 .short{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .short img{aspect-ratio:4/5;object-fit:cover;width:100%}
 .short .body{padding:10px 12px}
@@ -89,24 +111,29 @@ section{margin:38px 0}
 .short .views{color:var(--gold);font-size:.82rem;font-weight:700}
 
 /* ===== Verdicts ===== */
-.verdicts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.verdict{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;border-top:4px solid var(--red)}
+.verdict.fab{border-top-color:var(--gold)}
 .verdict h4{font-size:1.05rem;font-weight:800;line-height:1.55;margin-bottom:8px}
 .verdict p{color:var(--muted);font-size:.93rem}
 .chip{display:inline-block;font-weight:900;font-size:.85rem;padding:2px 14px;border-radius:20px;margin-bottom:10px}
-.chip.fake{background:rgba(224,72,62,.15);color:#ff8a80;border:1px solid var(--red)}
-.chip.fab{background:rgba(217,164,65,.13);color:var(--gold2);border:1px solid var(--gold)}
+.chip.fake{background:rgba(226,59,49,.16);color:#ff9d96;border:1px solid var(--red)}
+.chip.fab{background:var(--gold-dim);color:var(--gold2);border:1px solid var(--gold)}
 
 /* ===== Method ===== */
 .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.step .num{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#131313;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:10px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#161616;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:10px}
 .step h4{font-weight:800;margin-bottom:6px}
 .step p{color:var(--muted);font-size:.95rem}
 
+/* ===== Ad slot ===== */
+.adslot{border:1.5px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center;padding:18px 10px;margin:26px 0;font-size:.9rem;background:#0a1730}
+.adslot b{display:block;color:var(--gold);font-size:1rem}
+
 /* ===== Footer ===== */
-footer{background:#060d1d;border-top:3px solid var(--gold);margin-top:50px}
-footer .wrap{padding-top:30px;padding-bottom:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+footer{background:#04081a;border-top:4px solid var(--gold);margin-top:54px}
+footer .wrap{padding-top:32px;padding-bottom:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 footer h5{font-size:1.05rem;font-weight:800;margin-bottom:10px;color:var(--gold2)}
 footer p,footer a{color:var(--muted);font-size:.95rem}
 footer a{display:block;margin-bottom:6px}
@@ -127,19 +154,20 @@ footer a:hover{color:var(--gold2)}
   </div>
 </div>
 
-<header>
+<header class="masthead">
   <div class="wrap">
-    <img class="logo" src="assets/avatar.jpg" alt="شعار بالمصادر">
+    <img class="logo" src="assets/avatar.jpg" alt="عدسة بالمصادر">
     <div>
       <h1>بالم<span>صادر</span></h1>
       <div class="tag"><b>الخبر وحقيقته</b> — أخبار موثّقة بالمصادر، ونفرّق بين المؤكد والإشاعة</div>
     </div>
+    <div class="live"><i></i> تغطية مستمرة</div>
   </div>
 </header>
 
 <nav>
   <div class="wrap">
-    <a href="#home">الرئيسية</a>
+    <a href="#latest">آخر الأخبار</a>
     <a href="#investigations">التحقيقات</a>
     <a href="#shorts">شورتات</a>
     <a href="#verdicts">إشاعة ولا حقيقة؟</a>
@@ -150,37 +178,97 @@ footer a:hover{color:var(--gold2)}
 
 <div class="ticker">
   <div class="wrap">
-    <span class="badge">أحدث تحقيق</span>
-    <p><b>كامل الوزير:</b> مهندس أكبر موجة بناء في النقل.. ووزير حساب السلامة المفتوح — تحقيق كامل بالأرقام والمصادر</p>
+    <span class="badge">عاجل</span>
+    <div class="track"><div class="move">
+      <span><b>الوراق:</b> التضامن تبدأ تسليم أول 6 سيارات بديلة لضحايا الحريق</span>
+      <span><b>البرلمان</b> يحيل ملف حريق الوراق إلى لجنة النقل ويدرس تشكيل لجنة تقصي حقائق</span>
+      <span><b>التضامن:</b> إجمالي التبرعات 536.4 مليون جنيه.. و9.245 مليون لأسرة كل متوفى</span>
+      <span><b>الصحة:</b> ضحايا الوراق 34 نهائيًا.. ونفي رسمي لوصولهم 35</span>
+      <span><b>الوراق:</b> التضامن تبدأ تسليم أول 6 سيارات بديلة لضحايا الحريق</span>
+      <span><b>البرلمان</b> يحيل ملف حريق الوراق إلى لجنة النقل ويدرس تشكيل لجنة تقصي حقائق</span>
+      <span><b>التضامن:</b> إجمالي التبرعات 536.4 مليون جنيه.. و9.245 مليون لأسرة كل متوفى</span>
+      <span><b>الصحة:</b> ضحايا الوراق 34 نهائيًا.. ونفي رسمي لوصولهم 35</span>
+    </div></div>
   </div>
 </div>
 
-<main class="wrap" id="home">
+<main class="wrap">
 
-  <!-- Hero -->
+  <!-- Hero: latest investigation -->
   <div class="hero">
-    <a href="https://youtu.be/qNHFhFTpRpU" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/qNHFhFTpRpU/maxresdefault.jpg" alt="حلقة كامل الوزير">
-      <div class="txt">
-        <div class="kicker">أحدث تحقيق • 38 دقيقة</div>
-        <h2>كامل الوزير: مهندس أكبر موجة بناء في النقل.. ووزير حساب السلامة المفتوح</h2>
-        <p>الإنجاز برقمه، والخطأ برقمه: الطرق والكباري وكوبري تحيا مصر ورقم جينيس، مقابل سجل الحوادث والأسئلة المفتوحة — بكلام المؤيدين والمعارضين بنصّه ومصدره، وحكمنا في فقرة «إشاعة ولا حقيقة؟».</p>
-        <span class="watchbtn">شاهد التحقيق</span>
-      </div>
-    </a>
+    <img class="bg" src="https://i.ytimg.com/vi/qNHFhFTpRpU/maxresdefault.jpg" alt="حلقة كامل الوزير">
+    <div class="shade"></div>
+    <div class="txt">
+      <span class="kicker">أحدث تحقيق • 38 دقيقة</span>
+      <h2>كامل الوزير: مهندس أكبر موجة بناء في النقل.. ووزير حساب السلامة المفتوح</h2>
+      <p>الإنجاز برقمه، والخطأ برقمه — بكلام المؤيدين والمعارضين بنصّه ومصدره المصوّر، وحكمنا في «إشاعة ولا حقيقة؟».</p>
+      <a class="btn" href="https://youtu.be/qNHFhFTpRpU" target="_blank" rel="noopener">شاهد التحقيق الآن</a>
+    </div>
+  </div>
+
+  <!-- Latest news + most watched -->
+  <div class="duo" id="latest">
+    <div>
+      <div class="sec-head"><span class="bar"></span><h3>آخر الأخبار</h3></div>
+      <a class="news-item" href="https://youtu.be/jF_LvBCrSRw" target="_blank" rel="noopener">
+        <div class="n">1</div>
+        <div><h4>التضامن تبدأ تسليم أول 6 سيارات بديلة لضحايا حريق الوراق</h4>
+        <div class="when">اليوم</div><div class="src">نيسان صني 2027 — الفئة الأولى، والتسليم مستمر لباقي المستحقين</div></div>
+      </a>
+      <a class="news-item" href="https://youtu.be/jF_LvBCrSRw" target="_blank" rel="noopener">
+        <div class="n">2</div>
+        <div><h4>البرلمان يحيل ملف حريق الوراق إلى لجنة النقل ويدرس لجنة تقصي حقائق</h4>
+        <div class="when">اليوم</div><div class="src">بعد جلسة 5 ساعات بحضور 5 وزراء — والجلسة القادمة 14 ديسمبر</div></div>
+      </a>
+      <a class="news-item" href="https://youtu.be/jF_LvBCrSRw" target="_blank" rel="noopener">
+        <div class="n">3</div>
+        <div><h4>536.4 مليون جنيه إجمالي تبرعات الوراق.. و9.245 مليون لأسرة كل متوفى</h4>
+        <div class="when">اليوم</div><div class="src">وزيرة التضامن أمام البرلمان: الرقم النهائي الموحّد، والصرف بدأ للأسر</div></div>
+      </a>
+      <a class="news-item" href="https://www.youtube.com/shorts/xyeZ1Lzcl2A" target="_blank" rel="noopener">
+        <div class="n">4</div>
+        <div><h4>ترامب يلتقي «مجلس السلام» لبحث خطة غزة</h4>
+        <div class="when">اليوم</div><div class="src">شورت بالمصادر — الخبر وحقيقته في أقل من دقيقة</div></div>
+      </a>
+      <a class="news-item" href="https://www.youtube.com/shorts/LU0ud2BGNsM" target="_blank" rel="noopener">
+        <div class="n">5</div>
+        <div><h4>انفجار ناقلة ثالثة في مضيق هرمز.. والحرس الثوري يتحدث عن لغم بحري</h4>
+        <div class="when">اليوم</div><div class="src">شورت بالمصادر — بمصادر موثّقة</div></div>
+      </a>
+      <a class="news-item" href="https://www.youtube.com/shorts/q_U2dDfJzaE" target="_blank" rel="noopener">
+        <div class="n">6</div>
+        <div><h4>كيم جونج أون في بكين.. أول زيارة دولة منذ عام 1982</h4>
+        <div class="when">اليوم</div><div class="src">شورت بالمصادر — رويترز</div></div>
+      </a>
+      <a class="news-item" href="https://www.youtube.com/shorts/nT1tV4Zb2ug" target="_blank" rel="noopener">
+        <div class="n">7</div>
+        <div><h4>إسبانيا: فوز حزب الشعب في الانتخابات واستقالة سانشيز</h4>
+        <div class="when">اليوم</div><div class="src">شورت بالمصادر — CNN ورويترز</div></div>
+      </a>
+    </div>
+    <aside>
+      <div class="sec-head"><span class="bar"></span><h3>الأكثر مشاهدة</h3></div>
+      <div class="rank"><ol>
+        <li><a href="https://www.youtube.com/shorts/W1swVV_8fxw" target="_blank" rel="noopener"><h4>والد أحد ضحايا الوراق يتكلم</h4><div class="views">نحو 12 ألف مشاهدة</div></a></li>
+        <li><a href="https://www.youtube.com/shorts/7CZduMm9qFY" target="_blank" rel="noopener"><h4>حريق الوراق — الجزء الثاني</h4><div class="views">2,124 مشاهدة</div></a></li>
+        <li><a href="https://www.youtube.com/shorts/14YmKRYOBhM" target="_blank" rel="noopener"><h4>حريق الوراق — الجزء الأول</h4><div class="views">1,637 مشاهدة</div></a></li>
+        <li><a href="https://www.youtube.com/shorts/xyeZ1Lzcl2A" target="_blank" rel="noopener"><h4>ترامب ومجلس السلام لغزة</h4><div class="views">1,212 مشاهدة</div></a></li>
+        <li><a href="https://www.youtube.com/shorts/0erjFmeRayw" target="_blank" rel="noopener"><h4>زلزال المكسيك بقوة 6.8</h4><div class="views">1,124 مشاهدة</div></a></li>
+      </ol></div>
+    </aside>
   </div>
 
   <div class="adslot"><b>مساحة إعلانية</b>إعلانات Google AdSense — قريبًا</div>
 
   <!-- Investigations -->
   <section id="investigations">
-    <div class="sec-head"><h3>التحقيقات</h3></div>
+    <div class="sec-head"><span class="bar"></span><h3>التحقيقات</h3></div>
     <div class="grid">
-      <a class="card" href="https://youtu.be/qNHFhFTpRpU" target="_blank" rel="noopener">
+      <a class="card wide" href="https://youtu.be/qNHFhFTpRpU" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/qNHFhFTpRpU/maxresdefault.jpg" alt="كامل الوزير">
         <div class="body">
           <h4>كامل الوزير: مهندس أكبر موجة بناء في النقل.. ووزير حساب السلامة المفتوح</h4>
-          <p>مسيرة الوزير من السلاح الهندسي إلى وزارة النقل، أرقام المشروعات الموثقة، وسجل الحوادث — تحقيق متوازن بالمصادر المصوّرة.</p>
+          <p>مسيرة الوزير من السلاح الهندسي إلى وزارة النقل، أرقام المشروعات الموثقة — الطرق والكباري وكوبري تحيا مصر ورقم جينيس والمونوريل والقطار السريع — مقابل سجل الحوادث والأسئلة المفتوحة، وبنود حكمنا في نهاية الحلقة.</p>
           <div class="meta">38 دقيقة • 1 ديسمبر 2026</div>
         </div>
       </a>
@@ -188,16 +276,16 @@ footer a:hover{color:var(--gold2)}
         <img src="https://i.ytimg.com/vi/jF_LvBCrSRw/maxresdefault.jpg" alt="حريق الوراق">
         <div class="body">
           <h4>حريق الوراق: التحقيق الكامل</h4>
-          <p>ما الذي حدث ليلة الحريق فوق الدائري؟ التسلسل الزمني من البيانات الرسمية، أرقام الضحايا والمصابين النهائية، وما هو مؤكد وما هو إشاعة.</p>
+          <p>ما الذي حدث ليلة الحريق فوق الدائري؟ التسلسل الزمني من البيانات الرسمية، وأرقام الضحايا والمصابين النهائية.</p>
           <div class="meta">الحلقة الأولى • نوفمبر 2026</div>
         </div>
       </a>
-      <div class="card soon">
+      <div class="card">
         <img src="assets/logo.png" alt="بالمصادر">
         <div class="body">
           <span class="soon-badge">قريبًا</span>
           <h4>من النار.. لاستغلال النار — الوراق: الحلقة الثانية</h4>
-          <p>متابعة التحقيق: التعويضات والعربيات البديلة، مسار القضية، ومن حاول استغلال الكارثة — بالوثائق والمصادر.</p>
+          <p>متابعة التحقيق: التعويضات والسيارات البديلة، مسار القضية، ومن حاول استغلال الكارثة — بالوثائق والمصادر.</p>
           <div class="meta">قيد الإنتاج</div>
         </div>
       </div>
@@ -206,7 +294,7 @@ footer a:hover{color:var(--gold2)}
 
   <!-- Shorts -->
   <section id="shorts">
-    <div class="sec-head"><h3>شورتات بالمصادر</h3></div>
+    <div class="sec-head"><span class="bar"></span><h3>شورتات بالمصادر</h3></div>
     <div class="shorts">
       <a class="short" href="https://www.youtube.com/shorts/W1swVV_8fxw" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/W1swVV_8fxw/hqdefault.jpg" alt="والد أحد ضحايا الوراق">
@@ -214,7 +302,7 @@ footer a:hover{color:var(--gold2)}
       </a>
       <a class="short" href="https://www.youtube.com/shorts/xyeZ1Lzcl2A" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/xyeZ1Lzcl2A/hqdefault.jpg" alt="ترامب ومجلس السلام">
-        <div class="body"><h4>ترامب ومجلس السلام لغزة</h4><div class="views">شورتات</div></div>
+        <div class="body"><h4>ترامب ومجلس السلام لغزة</h4><div class="views">1,212 مشاهدة</div></div>
       </a>
       <a class="short" href="https://www.youtube.com/shorts/Vq6e8OAWOFE" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/Vq6e8OAWOFE/hqdefault.jpg" alt="تيزر حلقة كامل الوزير">
@@ -239,24 +327,24 @@ footer a:hover{color:var(--gold2)}
 
   <!-- Verdicts -->
   <section id="verdicts">
-    <div class="sec-head"><h3>إشاعة ولا حقيقة؟</h3></div>
+    <div class="sec-head"><span class="bar"></span><h3>إشاعة ولا حقيقة؟</h3></div>
     <div class="verdicts">
       <div class="verdict">
         <span class="chip fake">إشاعة</span>
         <h4>«كامل الوزير قدّم استقالته»</h4>
-        <p>لا يوجد أي مصدر رسمي أو خبر موثّق بالاستقالة — الإشاعة اتداولت من غير سند، والوزير مارس عمله وظهر في البرلمان بعدها.</p>
+        <p>لا يوجد أي مصدر رسمي أو خبر موثّق بالاستقالة — والوزير مارس عمله وظهر في البرلمان بعدها.</p>
       </div>
       <div class="verdict">
         <span class="chip fake">إشاعة</span>
         <h4>«ضحايا حريق الوراق وصلوا 35»</h4>
         <p>وزارة الصحة نفت رسميًا: الرقم النهائي 34 حالة (33 جثمانًا وجنين) و23 مصابًا — والطالبة علياء علي كانت محسوبة من البداية.</p>
       </div>
-      <div class="verdict">
+      <div class="verdict fab">
         <span class="chip fab">مفبرك</span>
         <h4>فيديو «انفجار المنصورة»</h4>
         <p>الفيديو المتداول قديم: حريق محطة وقود في السنبلاوين فجر 20 نوفمبر، ولا علاقة له بالمنصورة ولا بحريق الوراق.</p>
       </div>
-      <div class="verdict">
+      <div class="verdict fab">
         <span class="chip fab">مفبرك</span>
         <h4>«راغب علامة اتبرع بمليون دولار لضحايا الوراق»</h4>
         <p>الفيديو مصنوع بالذكاء الاصطناعي بنسبة 88٪ ومقصوص من مقابلة قديمة — لم يحدث أي تبرع من هذا النوع.</p>
@@ -266,7 +354,7 @@ footer a:hover{color:var(--gold2)}
 
   <!-- Method -->
   <section id="method">
-    <div class="sec-head"><h3>منهجنا</h3></div>
+    <div class="sec-head"><span class="bar"></span><h3>منهجنا</h3></div>
     <div class="method">
       <div class="step"><div class="num">1</div><h4>مين المصدر؟</h4><p>كل معلومة عندنا ليها مصدر معلن ومصوّر على الشاشة وقت ما بتتقال — بيان رسمي أو جهة موثّقة، مش «اتقال إن».</p></div>
       <div class="step"><div class="num">2</div><h4>الطرفان بنصّهم</h4><p>بنعرض كلام المؤيدين والمعارضين بنصّه المنسوب ومصدره قبل أي حكم — عشان الحكم يبقى مبني على اللي اتقال فعلًا.</p></div>
@@ -290,10 +378,10 @@ footer a:hover{color:var(--gold2)}
     </div>
     <div>
       <h5>أقسام الموقع</h5>
+      <a href="#latest">آخر الأخبار</a>
       <a href="#investigations">التحقيقات</a>
       <a href="#shorts">شورتات</a>
       <a href="#verdicts">إشاعة ولا حقيقة؟</a>
-      <a href="#method">منهجنا</a>
     </div>
   </div>
   <div class="copyright">بالمصادر © 2026 — جميع التحقيقات موثّقة بالمصادر، والمصادر كاملة في وصف كل حلقة.</div>
